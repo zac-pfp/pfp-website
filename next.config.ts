@@ -5,17 +5,16 @@ import type { NextConfig } from "next";
  *
  * Tuned for this site's actual runtime needs:
  * - 'unsafe-inline' for script-src — required for Next.js 16's hydration bootstrap
- * - 'unsafe-inline' for style-src — required for inline styles from emotion-style libraries (etheral-shadow)
- * - framerusercontent.com — etheral-shadow component fetches decorative noise PNGs from there
+ * - 'unsafe-inline' for style-src — required for dynamic inline styles
  * - data: for images — used for base64 favicons/icons and inline SVG masks
- * - No connect-src for third parties — site only talks to its own /api/contact endpoint
+ * - No third-party image/connect origins — site only talks to its own /api/contact endpoint
  */
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https://framerusercontent.com",
+  "img-src 'self' data: blob:",
   "media-src 'self'",
   "connect-src 'self'",
   "frame-ancestors 'none'",

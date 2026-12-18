@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Linepipe & Coating Solutions — FBE, 3LPE, Concrete Weight Coating",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function LinepipeLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("linepipe-coating");
   return (
     <>
       <JsonLd
@@ -33,6 +35,7 @@ export default function LinepipeLayout({ children }: { children: React.ReactNode
             { name: "Products", url: "/products/linepipe-coating" },
             { name: "Linepipe & Coating Solutions", url: "/products/linepipe-coating" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}

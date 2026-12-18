@@ -1,190 +1,195 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import ProductSpecSheet from "../components/ProductSpecSheet";
+import BrochurePreview from "../components/BrochurePreview";
+import { PRODUCT_CATALOG, ProductCatalogItem } from "@/lib/catalog";
+import { useRfq } from "../components/RfqContext";
 
-type DownloadFile = {
-  name: string;
-  href: string;
-  size: string;
-};
-
-type DownloadCategory = {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  files: DownloadFile[];
-};
-
-const DOWNLOAD_CATEGORIES: DownloadCategory[] = [
+const BROCHURES = [
   {
-    title: "Product Brochures",
-    description: "Comprehensive product overviews covering our full range of pipe fittings, flanges, and specialty items.",
-    icon: (
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-        <path d="M8 7h6" />
-        <path d="M8 11h8" />
-      </svg>
-    ),
-    files: [
-      {
-        name: "PFP Energy Sector Brochure",
-        href: "/brochures/pfp-energy-sector-brochure.pdf",
-        size: "1.8 MB",
-      },
-      {
-        name: "PFP Mining & Process Industries Brochure",
-        href: "/brochures/pfp-mining-process-industries-brochure.pdf",
-        size: "0.9 MB",
-      },
-      {
-        name: "PFP-RX Wear Resistant Piping",
-        href: "/brochures/pfp-rx-wear-resistant-piping.pdf",
-        size: "3.6 MB",
-      },
-    ],
+    title: "PFP Energy Sector Brochure",
+    desc: "Linepipe & coatings, CRA bi-metal clad, exotic valves, flanges and subsea specialty fabrication.",
+    href: "/brochures/pfp-energy-sector-brochure.pdf",
+    cover: "/brochures/energy-brochure-cover.jpg",
+    size: "1.8 MB",
   },
   {
-    title: "Technical Data Sheets",
-    description: "Detailed specifications, dimensional data, pressure ratings, and material properties for all product lines.",
-    icon: (
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-        <path d="M14 2v6h6" />
-        <path d="M8 13h8" />
-        <path d="M8 17h8" />
-        <path d="M8 9h2" />
-      </svg>
-    ),
-    files: [],
+    title: "PFP Mining & Process Industries Brochure",
+    desc: "Wear-resistant slurry piping, fluoropolymer-lined acid systems, RTP dewatering and rapid shutdown supply.",
+    href: "/brochures/pfp-mining-process-industries-brochure.pdf",
+    cover: "/brochures/mining-brochure-cover.jpg",
+    size: "0.9 MB",
   },
   {
-    title: "Certificates & Approvals",
-    description: "Quality certifications, material test reports, and third-party approval documentation.",
-    icon: (
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="8" r="6" />
-        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-      </svg>
-    ),
-    files: [
-      {
-        name: "ISO 9001:2015 Certificate – Bureau Veritas 2026 (AU007245-1)",
-        href: "/brochures/pfp-bv-iso9001-certificate-2026.pdf",
-        size: "0.1 MB",
-      },
-    ],
+    title: "PFP-RX Wear Resistant Piping",
+    desc: "Complete PFP-RX POE lined steel, wear-lined RTP and co-extruded PE brochure with Ring Rope abrasion test data.",
+    href: "/brochures/pfp-rx-wear-resistant-piping.pdf",
+    cover: "/brochures/rx-brochure-cover.jpg",
+    size: "3.6 MB",
   },
 ];
 
 export default function ResourcesPage() {
-  /* Intersection observer for reveal animations */
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("on");
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.08 }
-    );
-    document.querySelectorAll(".rv").forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
-  }, []);
+  const { addItem } = useRfq();
+  const [activeSpec, setActiveSpec] = useState<ProductCatalogItem | null>(null);
 
   return (
     <>
       <Nav />
 
-      {/* HERO */}
-      <section className="res-hero">
-        <div className="res-hero-content">
-          <span className="prod-accent-label">Resources</span>
-          <h1 className="res-hero-title">Resources &amp; Downloads</h1>
-          <p className="res-hero-blurb">Product brochures, technical data sheets, and documentation to support your project requirements.</p>
+      <section className="v2-subhero">
+        <div className="v2-blueprint-grid" aria-hidden="true" />
+        <div className="v2-container">
+          <div className="v2-breadcrumb">
+            <Link href="/">Home</Link>
+            <span>/</span>
+            <span>Technical Specs &amp; Resources</span>
+          </div>
+          <span className="v2-eyebrow">Technical Library · Zero Dead Ends</span>
+          <h1 className="v2-subhero-title">
+            Technical Spec Sheets, <span className="v2-green">Brochures</span> &amp; Certifications
+          </h1>
+          <p className="v2-subhero-lead">
+            Inspect or print live Technical Data Sheets across all 8 PFP product lines, download sector brochures, and access Bureau Veritas ISO 9001:2015 certification.
+          </p>
         </div>
       </section>
 
-      {/* DOWNLOAD CATEGORIES */}
-      <section className="prod-section prod-light-section">
-        <div className="prod-container">
-          <div className="rv">
-            <div style={{ textAlign: "center", marginBottom: 48 }}>
-              <span className="prod-accent-label dark">Documentation</span>
-              <h2 className="prod-intro-h2">Downloads &amp; Documentation</h2>
-              <p style={{ color: "rgba(0,0,0,0.5)", fontSize: 15, lineHeight: 1.7, maxWidth: 600, margin: "0 auto" }}>
-                Access product brochures, technical specifications, certification documents, and installation guides.
+      {/* SECTION 1: LIVE INTERACTIVE TECHNICAL DATA SHEETS (REPLACES "COMING SOON") */}
+      <section className="v2-res-section v2-res-light">
+        <div className="v2-container">
+          <div className="v2-section-head v2-section-head-light">
+            <span className="v2-eyebrow v2-eyebrow-dark">Interactive &amp; Print-Ready · All 8 Systems</span>
+            <h2 className="v2-h2 v2-h2-dark">
+              Technical <span className="v2-green">Data Sheets</span>
+            </h2>
+            <p className="v2-lead v2-lead-dark">
+              Click any system below to open its structured engineering specification sheet (printable as PDF) or add directly to your RFQ package.
+            </p>
+          </div>
+
+          <div className="v2-tds-grid">
+            {PRODUCT_CATALOG.map((p) => (
+              <div key={p.slug} className="v2-tds-card">
+                <div className="v2-tds-top">
+                  <span className="v2-tds-code">PFP-TDS-{p.slug.toUpperCase().slice(0, 6)}</span>
+                  <span className="v2-tds-std">{p.keySpecs.standards}</span>
+                </div>
+                <h3>{p.title}</h3>
+                <p>{p.tagline}</p>
+                <div className="v2-tds-meta">
+                  <span>{p.keySpecs.sizes}</span>
+                  <span>·</span>
+                  <span>{p.keySpecs.pressure}</span>
+                </div>
+                <div className="v2-tds-actions">
+                  <button type="button" className="v2-btn-primary-sm" onClick={() => setActiveSpec(p)}>
+                    Open / Print Spec Sheet
+                  </button>
+                  <button
+                    type="button"
+                    className="v2-btn-ghost-dark-sm"
+                    onClick={() =>
+                      addItem({
+                        title: p.title,
+                        category: "Technical Data Sheet",
+                        specs: `${p.keySpecs.sizes} · ${p.keySpecs.pressure} · ${p.keySpecs.standards}`,
+                      })
+                    }
+                  >
+                    + RFQ
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2: DOWNLOADABLE BROCHURES */}
+      <section className="v2-res-section v2-res-dark">
+        <div className="v2-container">
+          <div className="v2-section-head">
+            <span className="v2-eyebrow">PDF Catalogues</span>
+            <h2 className="v2-h2">
+              Sector &amp; Product <span className="v2-green">Brochures</span>
+            </h2>
+          </div>
+
+          <div className="v2-brochure-grid">
+            {BROCHURES.map((b) => (
+              <div key={b.href} className="v2-brochure-card">
+                <div className="v2-brochure-thumb">
+                  <BrochurePreview pdfHref={b.href} coverSrc={b.cover} coverAlt={b.title} variant="dark" hoverLabel="Download PDF" />
+                </div>
+                <div className="v2-brochure-info">
+                  <span className="v2-doc-pill">PDF · {b.size}</span>
+                  <h3>{b.title}</h3>
+                  <p>{b.desc}</p>
+                  <a href={b.href} target="_blank" rel="noopener noreferrer" className="v2-btn-primary-sm">
+                    Download Brochure ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="v2-placeholder-card" style={{ marginTop: 32 }}>
+            <span className="v2-placeholder-badge">STAGING PLACEHOLDER · AWAITING ADDITIONAL PRODUCT BROCHURES</span>
+            <h4>Additional Standalone Product PDFs (Optional)</h4>
+            <p>
+              Currently 3 master brochures are live above. Drop individual PDF brochures for <strong>PTFE Lined Systems</strong>, <strong>Bi-Metal / CRA Clad</strong>, <strong>Heat Exchangers</strong>, <strong>RTP</strong> or <strong>Specialty Fabrication</strong> into <code>public/brochures/</code> whenever ready.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: CERTIFICATIONS & TOOLS */}
+      <section className="v2-res-section v2-res-light">
+        <div className="v2-container">
+          <div className="v2-cert-tools-grid">
+            <div className="v2-prequal-table-card">
+              <span className="v2-eyebrow v2-eyebrow-dark">Certificates &amp; Approvals</span>
+              <h3 style={{ marginBottom: 12 }}>Quality &amp; Vendor Pre-Qualification</h3>
+              <p style={{ color: "rgba(0,0,0,0.62)", marginBottom: 20, lineHeight: 1.7 }}>
+                Download PFP&apos;s current 2026 Bureau Veritas ISO 9001:2015 certificate or open the 60-second Vendor Pre-Qualification page for ABN, offices and Pipebase QA documentation.
               </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                <a
+                  href="/brochures/pfp-bv-iso9001-certificate-2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v2-btn-primary"
+                >
+                  ISO 9001:2015 Cert (AU007245-1) ↗
+                </a>
+                <Link href="/quality" className="v2-btn-dark">
+                  Open Vendor Pre-Qual Pack →
+                </Link>
+              </div>
             </div>
 
-            <div className="res-dl-grid">
-              {DOWNLOAD_CATEGORIES.map((cat) => (
-                <div key={cat.title} className="res-dl-card">
-                  <div className="res-dl-card-icon">{cat.icon}</div>
-                  <h3 className="res-dl-card-title">{cat.title}</h3>
-                  <p className="res-dl-card-desc">{cat.description}</p>
-
-                  {cat.files.length > 0 ? (
-                    <div className="res-dl-files">
-                      {cat.files.map((f) => (
-                        <a
-                          key={f.href}
-                          href={f.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="res-dl-file"
-                        >
-                          <span className="res-dl-file-icon" aria-hidden="true">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                              <path d="M14 2v6h6" />
-                            </svg>
-                          </span>
-                          <span className="res-dl-file-meta">
-                            <span className="res-dl-file-name">{f.name}</span>
-                            <span className="res-dl-file-size">PDF · {f.size}</span>
-                          </span>
-                          <span className="res-dl-file-arrow" aria-hidden="true">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                              <polyline points="7 10 12 15 17 10" />
-                              <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
-                          </span>
-                        </a>
-                      ))}
-                    </div>
-                  ) : (
-                    <span className="res-dl-badge">Coming Soon</span>
-                  )}
-                </div>
-              ))}
+            <div className="v2-prequal-table-card v2-card-dark-accent">
+              <span className="v2-eyebrow">Interactive Engineering Suite</span>
+              <h3 style={{ color: "#fff", marginBottom: 12 }}>Need Calculators or Schedule Tables?</h3>
+              <p style={{ color: "rgba(255,255,255,0.7)", marginBottom: 20, lineHeight: 1.7 }}>
+                Use PFP&apos;s Multi-Alloy Pipe Weight &amp; Barlow Pressure Calculator, ASME B36.10M/B36.19M Matrix, PFP-RX Wear-Life Estimator and Fluoropolymer Selector.
+              </p>
+              <Link href="/tools" className="v2-btn-primary">
+                Launch Engineering Tools →
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA — Link to Tools */}
-      <section className="prod-section prod-dark-section">
-        <div className="prod-container" style={{ textAlign: "center", paddingTop: 64, paddingBottom: 64 }}>
-          <span className="prod-accent-label">Engineering Tools</span>
-          <h2 className="prod-section-h2" style={{ marginBottom: 16, textAlign: "center", maxWidth: "none" }}>Looking for Calculators &amp; Reference Tables?</h2>
-          <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 15, lineHeight: 1.7, maxWidth: 540, margin: "0 auto 32px" }}>
-            Use our pipe weight calculator, concrete coating estimator, and pipe schedule reference table.
-          </p>
-          <Link href="/tools" className="res-calc-btn-primary" style={{ display: "inline-block", textDecoration: "none" }}>
-            Go to Engineering Tools
-          </Link>
-        </div>
-      </section>
-
       <Footer />
+
+      <ProductSpecSheet product={activeSpec} onClose={() => setActiveSpec(null)} />
     </>
   );
 }

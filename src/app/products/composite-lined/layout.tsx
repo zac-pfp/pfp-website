@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "PTFE Lined Piping Systems — PTFE, PFA, PVDF, ETFE Lined Pipe",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function CompositeLinedLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("composite-lined");
   return (
     <>
       <JsonLd
@@ -34,6 +36,7 @@ export default function CompositeLinedLayout({ children }: { children: React.Rea
             { name: "Products", url: "/products/composite-lined" },
             { name: "PTFE Lined Piping Systems", url: "/products/composite-lined" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}

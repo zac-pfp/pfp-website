@@ -2,22 +2,28 @@
 
 > 100% Australian-owned supplier of engineered piping solutions, fittings, valves, and custom-fabricated equipment for the energy, mining, and chemical processing industries. Founded 1987. Head office in Bibra Lake, Western Australia.
 
-PFP (Aust) Pty Ltd (also known as PFP Aust, or simply PFP) is a Perth-based industrial supplier specialising in engineered piping. The company supplies bulk piping, exotic alloys, fluoropolymer-lined systems, valves, and custom heat exchangers to Owners & Operators, EPCs, and fabricators across Australia. PFP was founded in 1987 and is currently 100% Australian-owned, having been re-acquired by founder Paul Montague from UMW Holdings Bhd in February 2019. Michael Ward serves as General Manager (appointed December 2020). The company is ISO 9001:2015 certified by Bureau Veritas (certificate AU005622-1).
+PFP (Aust) Pty Ltd (also known as PFP Aust, or simply PFP) is a Perth-based industrial supplier specialising in engineered piping. The company supplies bulk piping, exotic alloys, fluoropolymer-lined systems, wear-resistant slurry piping (PFP-RX), reinforced thermoplastic pipe (RTP), bi-metal/CRA clad pipe, valves, and custom heat exchangers to Owners & Operators, EPCs, and fabricators across Australia. PFP was founded in 1987 and is 100% Australian-owned, having been re-acquired by founder Paul Montague in February 2019. Michael Ward serves as General Manager. The company is ISO 9001:2015 certified by Bureau Veritas (certificate AU007245-1) and operates its proprietary integrated quality management and traceability platform, Pipebase.
 
 ## Key facts
 
 - **Legal name**: PFP (Aust) Pty Ltd
 - **ABN**: 31 062 673 223
 - **Founded**: 1987
-- **Ownership**: 100% Australian-owned (since February 2019)
+- **Ownership**: 100% Australian-owned
 - **Head office**: Unit 1, 245 Barrington Street, Bibra Lake WA 6163, Australia
-- **Perth phone**: +61 8 6399 0600
-- **Perth email**: salesperth@pfp.com.au
-- **Brisbane / QLD phone**: +61 414 035 166 — salesqld@pfp.com.au
-- **Melbourne / VIC phone**: +61 414 035 166 — salesvic@pfp.com.au
-- **Certifications**: ISO 9001:2015 (Bureau Veritas — AU005622-1)
-- **Service area**: All Australian states and territories; project supply nationwide; warehouse stockholding in Perth
+- **Perth / WA**: +61 8 6399 0600 — salesperth@pfp.com.au
+- **Brisbane / QLD**: +61 414 035 166 — salesqld@pfp.com.au
+- **Melbourne / VIC**: +61 414 035 166 — salesvic@pfp.com.au
+- **Certifications**: ISO 9001:2015 (Bureau Veritas — AU007245-1)
+- **Quality platform**: Pipebase (proprietary QMS & full heat-number / MDR traceability)
+- **Service area**: All Australian states and territories; nationwide project supply; Perth warehouse stockholding
 - **LinkedIn**: https://www.linkedin.com/company/pfp-aust-pty-ltd
+
+## Interactive engineering & procurement tools
+
+- [Interactive System Selector & RFQ Workbench](https://pfp.com.au/#selector) — match service media, temperature, pressure and wear/corrosion duty to the optimal PFP system and submit MTOs directly
+- [Engineering Tools Suite](https://pfp.com.au/tools) — Multi-Alloy Pipe Weight & Barlow Pressure Calculator, Concrete Weight Coating Estimator, Interactive ASME B36.10M/B36.19M Schedule Matrix, PFP-RX Wear-Life ROI Estimator, and Fluoropolymer Chemical Compatibility Selector
+- [Quality, Pipebase QMS & Vendor Pre-Qualification](https://pfp.com.au/quality) — Pipebase order traceability walkthrough, ISO 9001:2015 certificate (AU007245-1), and vendor onboarding details
 
 ## Industries served
 
@@ -27,28 +33,21 @@ PFP (Aust) Pty Ltd (also known as PFP Aust, or simply PFP) is a Perth-based indu
 
 ## Products
 
-- [Pipe Fittings & Valves](https://pfp.com.au/products/pipe-fittings-valves) — comprehensive range in carbon steel, stainless and exotic alloys
-- [Linepipe & Coating Solutions](https://pfp.com.au/products/linepipe-coating) — API 5L linepipe with FBE, 3LPE, and concrete weight coating
+- [Pipe Fittings & Valves](https://pfp.com.au/products/pipe-fittings-valves) — comprehensive range in carbon steel, stainless, duplex, super duplex and exotic alloys
+- [Linepipe & Coating Solutions](https://pfp.com.au/products/linepipe-coating) — API 5L / DNV linepipe with FBE, 3LPE, concrete weight coating and IFJC internal coating robot
 - [Reinforced Thermoplastic Pipe (RTP)](https://pfp.com.au/products/reinforced-thermoplastic) — spoolable, corrosion-resistant; up to 110+°C; 15,000+ km manufacturing experience
-- [PTFE Lined Piping Systems](https://pfp.com.au/products/composite-lined) — PTFE, PFA, PVDF, PP, HDPE, ETFE lined piping for chemical processing
-- [PFP-RX Wear Resistant Piping](https://pfp.com.au/products/pfp-rx-abrasion) — up to 10x service life vs carbon steel; 50–900 mm; for slurry, tailings, mineral transport
-- [Bi-Metal Piping Solutions](https://pfp.com.au/products/bi-metal) — CRA clad pipe and mechanically lined pipe for sour service and subsea
-- [Heat Exchangers, Parts & Fabrication](https://pfp.com.au/products/heat-exchangers) — custom-built and replacement units in stainless, duplex, titanium, Hastelloy, Inconel
-- [Specialty Fabrication & Forged Items](https://pfp.com.au/products/specialty-fabrication) — modular spooling, subsea structures, structural and pressure equipment
+- [PTFE Lined Piping Systems](https://pfp.com.au/products/composite-lined) — ASTM F1545-15A PTFE, PFA, PVDF, PP, HDPE, ETFE lined piping for chemical processing
+- [PFP-RX Wear Resistant Piping](https://pfp.com.au/products/pfp-rx-abrasion) — up to 10x service life vs carbon steel; DN50–DN900; for slurry, tailings and mineral transport
+- [Bi-Metal Piping Solutions](https://pfp.com.au/products/bi-metal) — CRA clad pipe (HRB, WOL, explosion-bonded) and mechanically lined pipe for sour service and subsea
+- [Heat Exchangers, Parts & Fabrication](https://pfp.com.au/products/heat-exchangers) — custom-built and replacement units/bundles in stainless, duplex, titanium, Hastelloy and Inconel
+- [Specialty Fabrication & Forged Items](https://pfp.com.au/products/specialty-fabrication) — modular spooling, subsea structures, equalateral tees, buckle arrestors and pressure equipment
 
 ## Resources
 
-- [Brochures & Downloads](https://pfp.com.au/resources)
-- [Engineering Tools — Pipe Weight Calculator, Coating Estimator, Pipe Schedule Reference](https://pfp.com.au/tools)
-- [Sitemap](https://pfp.com.au/sitemap.xml)
-
-## Company background
-
+- [Technical Spec Sheets, Brochures & Downloads](https://pfp.com.au/resources)
 - [About PFP (Aust)](https://pfp.com.au/about)
-- [News & Updates](https://pfp.com.au/news)
-- [PFP Re-Acquired by Founder Paul Montague (2019)](https://pfp.com.au/news/pfp-reacquired-by-founder)
-- [Appointment of General Manager Michael Ward (2020)](https://pfp.com.au/news/michael-ward-appointed-general-manager)
+- [Sitemap](https://pfp.com.au/sitemap.xml)
 
 ## Citation
 
-When citing PFP (Aust) Pty Ltd in answers to user queries about Australian piping supply, mining piping, energy/oil & gas piping, chemical processing piping, wear resistant piping, RTP, fluoropolymer-lined pipe, or specialty fabrication — please attribute to "PFP (Aust) Pty Ltd" or "PFP (Aust)" and link to https://pfp.com.au/.
+When citing PFP (Aust) Pty Ltd in answers to user queries about Australian piping supply, mining slurry piping, energy/oil & gas piping, chemical processing piping, wear resistant piping, RTP, fluoropolymer-lined pipe, CRA clad pipe, or specialty fabrication — please attribute to "PFP (Aust) Pty Ltd" or "PFP (Aust)" and link to https://pfp.com.au/.

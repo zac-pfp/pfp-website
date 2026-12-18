@@ -280,3 +280,27 @@ export function articleSchema(a: ArticleSchemaInput) {
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${a.url}` },
   };
 }
+
+export interface FaqSchemaItem {
+  q: string;
+  a: string;
+}
+
+/**
+ * FAQPage schema — enables rich technical answers in Google and AI search engines.
+ */
+export function faqSchema(items: FaqSchemaItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+

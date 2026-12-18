@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Heat Exchangers, Parts & Fabrication — Custom Built in Exotic Alloys",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function HXLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("heat-exchangers");
   return (
     <>
       <JsonLd
@@ -33,6 +35,7 @@ export default function HXLayout({ children }: { children: React.ReactNode }) {
             { name: "Products", url: "/products/heat-exchangers" },
             { name: "Heat Exchangers", url: "/products/heat-exchangers" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}

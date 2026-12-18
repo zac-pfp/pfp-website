@@ -19,11 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/products/bi-metal", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products/heat-exchangers", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products/specialty-fabrication", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/resources", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/tools", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/news", priority: 0.7, changeFrequency: "weekly" },
-    { path: "/news/michael-ward-appointed-general-manager", priority: 0.5, changeFrequency: "yearly" },
-    { path: "/news/pfp-reacquired-by-founder", priority: 0.5, changeFrequency: "yearly" },
+    { path: "/quality", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/resources", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/tools", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/news", priority: 0.5, changeFrequency: "yearly" },
+    { path: "/news/michael-ward-appointed-general-manager", priority: 0.4, changeFrequency: "yearly" },
+    { path: "/news/pfp-reacquired-by-founder", priority: 0.4, changeFrequency: "yearly" },
   ];
 
   return routes.map((r) => ({

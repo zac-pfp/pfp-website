@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Pipe Fittings & Valves — Carbon Steel, Stainless & Exotic Alloys",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function PFVLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("pipe-fittings-valves");
   return (
     <>
       <JsonLd
@@ -33,6 +35,7 @@ export default function PFVLayout({ children }: { children: React.ReactNode }) {
             { name: "Products", url: "/products/pipe-fittings-valves" },
             { name: "Pipe Fittings & Valves", url: "/products/pipe-fittings-valves" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}

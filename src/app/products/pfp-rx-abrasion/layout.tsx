@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "PFP-RX Wear Resistant Piping — 10x Abrasion Life for Slurry Applications",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function RXLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("pfp-rx-abrasion");
   return (
     <>
       <JsonLd
@@ -36,6 +38,7 @@ export default function RXLayout({ children }: { children: React.ReactNode }) {
             { name: "Products", url: "/products/pfp-rx-abrasion" },
             { name: "PFP-RX Wear Resistant Piping", url: "/products/pfp-rx-abrasion" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Reinforced Thermoplastic Pipe (RTP) — Spoolable, Corrosion-Resistant",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function RTPLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("reinforced-thermoplastic");
   return (
     <>
       <JsonLd
@@ -35,6 +37,7 @@ export default function RTPLayout({ children }: { children: React.ReactNode }) {
             { name: "Products", url: "/products/reinforced-thermoplastic" },
             { name: "Reinforced Thermoplastic Pipe", url: "/products/reinforced-thermoplastic" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}

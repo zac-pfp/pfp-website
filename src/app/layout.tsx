@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import "./v2.css";
 import JsonLd from "./components/JsonLd";
+import { RfqProvider } from "./components/RfqContext";
+import RfqDrawer from "./components/RfqDrawer";
 import { ORGANIZATION_SCHEMA, LOCAL_BUSINESS_SCHEMA, WEBSITE_SCHEMA } from "@/lib/schemas";
 
 const poppins = Poppins({
@@ -72,7 +75,10 @@ export default function RootLayout({
     <html lang="en" className={poppins.variable}>
       <body>
         <JsonLd data={[ORGANIZATION_SCHEMA, LOCAL_BUSINESS_SCHEMA, WEBSITE_SCHEMA]} />
-        {children}
+        <RfqProvider>
+          {children}
+          <RfqDrawer />
+        </RfqProvider>
       </body>
     </html>
   );

@@ -87,9 +87,9 @@ export default function SpecialtyFabricationPage() {
       title="Specialty Fabrication & Forged Items."
       subtitle="PFP PRODUCT RANGE"
       blurb="Custom specialty fabrication and forged items for energy and process industries — including equalateral tees, wye pieces, buckle arrestors, and bespoke piping components manufactured to project specifications."
-      heroImage="/product-heat-exchanger.jpg"
+      heroImage="/SPECIALTY_FABRICATION.jpg"
       heroImageAlt="Specialty Fabrication & Forged Items"
-      heroVariant="mesh"
+      heroVariant="image"
       heroSeed={203}
     >
       {/* TWO-COLUMN INTRO */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "../../components/JsonLd";
-import { productSchema, breadcrumbSchema } from "@/lib/schemas";
+import { productSchema, breadcrumbSchema, faqSchema } from "@/lib/schemas";
+import { getProductBySlug } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Bi-Metal Piping Solutions — CRA Clad Pipe, Mechanically Lined Pipe",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function BiMetalLayout({ children }: { children: React.ReactNode }) {
+  const catalog = getProductBySlug("bi-metal");
   return (
     <>
       <JsonLd
@@ -34,6 +36,7 @@ export default function BiMetalLayout({ children }: { children: React.ReactNode 
             { name: "Products", url: "/products/bi-metal" },
             { name: "Bi-Metal Piping Solutions", url: "/products/bi-metal" },
           ]),
+          ...(catalog?.faqs?.length ? [faqSchema(catalog.faqs)] : []),
         ]}
       />
       {children}
